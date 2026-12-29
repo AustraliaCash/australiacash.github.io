@@ -1,0 +1,24 @@
+name: Website Checks
+
+on:
+  push:
+    branches: [website-redesign, master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+jobs:
+  static-site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check homepage assets and dashboard markup
+        run: node scripts/check-site.mjs
+      - name: Check JavaScript syntax
+        run: |
+          node --check assets/js/config.js
+          node --check assets/js/site.js
+          node --check stats-api/server.mjs
