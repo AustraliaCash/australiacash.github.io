@@ -4,7 +4,16 @@ This small Node.js service exposes a deliberately limited JSON response for the 
 
 ## Install on the VPS
 
-Use Node.js 20 or newer. Create a dedicated directory and copy `server.mjs`, `aus-stats-api.service`, and the environment template to the VPS:
+Use Node.js 18 or newer. The repository includes a guided installer that downloads the service files and prompts for the existing private RPC credentials without putting them in shell history:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/AustraliaCash/australiacash.github.io/website-redesign/stats-api/install.sh -o /tmp/install-aus-stats-api.sh
+sudo bash /tmp/install-aus-stats-api.sh
+```
+
+The installer expects the existing VPS service account `oem` and RPC on `127.0.0.1:4466`. It does not alter `aus.conf` or expose Core RPC publicly. For manual installation, use the steps below.
+
+Create a dedicated directory and copy `server.mjs`, `aus-stats-api.service`, and the environment template to the VPS:
 
 ```bash
 sudo install -d -o oem -g users /opt/aus-stats-api
