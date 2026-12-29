@@ -14,8 +14,8 @@ if ! command -v node >/dev/null 2>&1; then
   exit 1
 fi
 NODE_MAJOR="$(node -p 'Number(process.versions.node.split(".")[0])')"
-if [ "$NODE_MAJOR" -lt 20 ]; then
-  echo "Node.js 20+ required; found $(node --version). Upgrade Node before installing."
+if [ "$NODE_MAJOR" -lt 18 ]; then
+  echo "Node.js 18+ required; found $(node --version). Upgrade Node before installing."
   exit 1
 fi
 
@@ -26,8 +26,8 @@ sudo install -o oem -g users -m 0644 "$TMP/server.mjs" /opt/aus-stats-api/server
 sudo install -o root -g root -m 0644 "$TMP/aus-stats-api.service" /etc/systemd/system/aus-stats-api.service
 
 if [ ! -f /etc/aus-stats-api.env ]; then
-  read -r -p "AustraliaCash Core RPC username (from aus.conf): " RPC_USER
-  read -r -s -p "AustraliaCash Core RPC password: " RPC_PASSWORD
+  read -r -p "AustraliaCash Core RPC username (from aus.conf): " RPC_USER </dev/tty
+  read -r -s -p "AustraliaCash Core RPC password: " RPC_PASSWORD </dev/tty
   echo
   if [ -z "$RPC_USER" ] || [ -z "$RPC_PASSWORD" ]; then
     echo "RPC username and password are required."
